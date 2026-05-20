@@ -2,16 +2,14 @@ package models
 
 import (
 	"time"
-
-	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 type Events struct {
-	ID        bson.ObjectID `bson:"_id,omitempty" json:"_id,omitempty"`
-	NameEvent string        `bson:"name_event" json:"name_event"`
-	DateEvent time.Time     `bson:"time_event" json:"time_event"`
-	Desc      string        `bson:"desc" json:"desc"`
-	Organizer string        `bson:"organizer" json:"organizer"`
-	Location  string        `bson:"location" json:"location"`
-	CreatedAt time.Time     `bson:"time" json:"time"`
+	ID        uint      `gorm:"primaryKey" json:"id"`
+	NameEvent string    `gorm:"type:varchar(100);not null" json:"name_event"`
+	DateEvent time.Time `json:"time_event"`
+	Desc      string    `gorm:"type:varchar(100);not null" json:"desc"`
+	Organizer string    `gorm:"type:varchar(100);not null" json:"organizer"`
+	Location  string    `gorm:"type: varchar(100);not null" json:"location"`
+	CreatedAt time.Time `json:"time"`
 }

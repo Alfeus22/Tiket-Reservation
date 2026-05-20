@@ -1,8 +1,9 @@
 package models
 
 import (
+	"time"
+
 	"github.com/golang-jwt/jwt/v5"
-	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 type UserRole string
@@ -15,11 +16,11 @@ const (
 )
 
 type User struct {
-	ID                   bson.ObjectID  `bson:"_id,omitempty" json:"_id,omitempty"`
-	Username             string         `bson:"username" json:"username"`
-	Password             string         `bson:"username" json:"password"`
-	Email                string         `bson:"email" json:"email"`
-	Createat             bson.Timestamp `bson:"create_at" json:"created_at"`
-	Role                 UserRole       `bson:"role" json:"role"`
-	jwt.RegisteredClaims `bson:"-" json:"-"`
+	ID                   uint      `gorm:"primaryKey" json:"id"`
+	Username             string    `gorm:"type:varchar(100); not null" json:"username" binding:"required"`
+	Password             string    `gorm:"type:varchar(100); not null" json:"password" binding:"required"`
+	Email                string    `gorm:"type:varchar(100);unique; not null" json:"email" binding:"required"`
+	CreatedAt            time.Time `json:"created_at"`
+	Role                 UserRole  `gorm:"type:varchar(50);not null;default:'CUSTOMER'" json:"role"`
+	jwt.RegisteredClaims `gorm:"-" json:"-"`
 }
