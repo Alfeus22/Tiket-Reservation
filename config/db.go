@@ -42,7 +42,7 @@ func ConnectDB() {
 
 	// 5. AUTO MIGRATION
 	// GORM otomatis mendeteksi struct-mu dan membuat tabel beserta relasinya di SQL
-	err = database.AutoMigrate(&models.User{}, &models.Tiket{}, &models.Booking{})
+	err = database.AutoMigrate(&models.User{}, &models.Tiket{}, &models.Booking{}, &models.Events{})
 	if err != nil {
 		log.Fatal("Gagal melakukan otomatisasi migrasi tabel:", err)
 	}
