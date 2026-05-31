@@ -49,6 +49,7 @@ func (ctrl *AuthController) Register(c *gin.Context) {
 
 }
 
+// login
 func (ctrl *AuthController) Login(c *gin.Context) {
 	var input struct {
 		Identity string `gorm:"type:varchar(255);not null" json:"identity"`
@@ -66,7 +67,6 @@ func (ctrl *AuthController) Login(c *gin.Context) {
 	}
 
 	//  cari username / email
-
 	user, err := ctrl.userRepo.FindByIdentity(input.Identity)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Username atau email salah"})
